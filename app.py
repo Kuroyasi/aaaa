@@ -4,9 +4,8 @@ from datetime import datetime
 
 st.set_page_config(
     page_title="모바일 프로필 카드 데모",
-    page_icon="🪪",
-    layout="centered",
-    initial_sidebar_state="collapsed",
+    page_icon="📇",
+    layout="centered"
 )
 
 st.markdown("""
@@ -18,7 +17,7 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background: #0c1117;
+    background: #edf0f4;
 }
 
 [data-testid="stHeader"] {
@@ -27,84 +26,82 @@ html, body, [class*="css"] {
 
 .block-container {
     max-width: 520px;
-    padding: 1rem 1rem 2rem;
+    padding: 1rem;
 }
 
-.top {
-    padding: 16px 22px 0;
-    background: linear-gradient(#e6e7e9,#f1f2f4);
-    border-radius: 20px 20px 0 0;
+.top-panel {
+    background: linear-gradient(135deg,#e5e8ec,#f7f8fa);
+    border-radius: 22px 22px 0 0;
+    padding: 16px 22px 20px;
 }
 
 .progress {
     display: flex;
     gap: 4px;
-    height: 4px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .progress span {
+    height: 4px;
     flex: 1;
-    background: white;
     border-radius: 8px;
+    background: white;
 }
 
-.header {
+.profile-header {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-bottom: 22px;
 }
 
 .avatar {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: linear-gradient(135deg,#aab6c3,#536477);
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-size: 20px;
+    background: linear-gradient(135deg,#aab6c3,#536477);
 }
 
-.headcopy {
+.header-text {
     flex: 1;
     color: #555;
 }
 
-.headcopy strong {
+.header-text strong {
     display: block;
     color: #252a31;
     font-size: 15px;
 }
 
-.headcopy small {
+.header-text small {
     font-size: 12px;
 }
 
-.demo-pill {
+.demo-label {
     color: white;
-    background: #202b3d;
+    background: #263448;
     border-radius: 20px;
-    padding: 8px 11px;
+    padding: 8px 12px;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: .7px;
 }
 
 .card {
-    margin: 22px 8px 0;
     background: white;
     border-radius: 22px;
-    box-shadow: 0 8px 18px #0002;
+    margin: 20px 4px 0;
     overflow: hidden;
     position: relative;
+    box-shadow: 0 8px 22px rgba(20,30,45,.10);
 }
 
-.card-inner {
-    padding: 28px 26px 20px;
+.card-content {
     position: relative;
+    padding: 26px 25px 22px;
 }
 
 .watermark {
@@ -114,237 +111,234 @@ html, body, [class*="css"] {
     align-items: center;
     justify-content: center;
     transform: rotate(-25deg);
-    color: #e6394630;
-    font-size: clamp(28px,8vw,44px);
+    color: rgba(220,55,65,.15);
+    font-size: clamp(27px,7vw,42px);
     font-weight: 800;
     letter-spacing: 2px;
-    text-align: center;
     pointer-events: none;
-    z-index: 2;
 }
 
-.card-type {
+.card-kind {
+    color: #707987;
+    font-size: 11px;
     text-align: center;
-    color: #6d7480;
-    font-size: 12px;
     letter-spacing: 2px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
-.photo {
-    width: 118px;
-    height: 142px;
-    margin: 0 auto 25px;
-    border-radius: 8px;
-    background: linear-gradient(145deg,#c8dced,#8eb2d1);
+.photo-placeholder {
+    width: 116px;
+    height: 140px;
+    border-radius: 9px;
+    margin: 0 auto 23px;
+    background: linear-gradient(145deg,#d3e3f0,#8eafca);
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 48px;
+    font-size: 45px;
 }
 
-.name {
-    font-size: 31px;
+.person-name {
+    font-size: 30px;
     font-weight: 800;
-    margin: 0 0 20px;
-    color: #111;
+    color: #15191f;
+    margin: 0 0 18px;
 }
 
 .info {
-    font-size: 15px;
-    line-height: 1.85;
-    color: #313944;
+    color: #333d49;
+    font-size: 14px;
+    line-height: 1.9;
 }
 
 .muted {
-    color: #9097a1;
+    color: #929aa5;
 }
 
-.rule {
+.separator {
     height: 1px;
-    background: #eceef1;
-    margin: 20px 0;
+    background: #edf0f2;
+    margin: 19px 0;
 }
 
-.meta {
+.status-line {
     display: flex;
     justify-content: space-between;
-    color: #858b94;
+    color: #87909b;
     font-size: 12px;
 }
 
-.status {
-    color: #398bca;
+.status-value {
+    color: #3989c8;
     font-weight: 700;
 }
 
-.bar {
-    height: 8px;
-    background: #d7d9dc;
+.progress-track {
+    height: 7px;
     border-radius: 20px;
-    margin: 20px 0 10px;
+    background: #e0e3e7;
     overflow: hidden;
+    margin: 18px 0 9px;
 }
 
-.bar div {
+.progress-fill {
     width: 82%;
     height: 100%;
     border-radius: 20px;
-    background: linear-gradient(90deg,#66a9e9,#6946ef);
+    background: linear-gradient(90deg,#70b5eb,#7654ec);
 }
 
-.remaining {
-    font-size: 13px;
-    color: #9aa0a8;
+.timer-text {
+    color: #929aa5;
+    font-size: 12px;
 }
 
-.remaining b {
-    color: #398acb;
+.timer-text b {
+    color: #3989c8;
 }
 
 .timestamp {
     text-align: center;
-    color: #9ba0a8;
-    font-size: 12px;
-    margin-top: 18px;
+    color: #9aa1aa;
+    font-size: 11px;
+    margin-top: 17px;
 }
 
-.fake-button {
-    background: #222;
+.card-footer {
+    background: #252a31;
     color: white;
     text-align: center;
-    padding: 17px;
-    font-size: 17px;
+    padding: 16px;
+    font-size: 15px;
 }
 
 .notice {
+    color: #657080;
     text-align: center;
-    color: #c3c8d0;
     font-size: 11px;
-    padding: 16px 22px 24px;
-    line-height: 1.6;
+    line-height: 1.7;
+    padding: 17px 12px;
 }
 
 div[data-testid="stTabs"] button {
-    font-size: 16px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 div[data-testid="stExpander"] {
     background: white;
     border-radius: 12px;
 }
-
-@media(max-width:480px) {
-    .block-container {
-        padding: .5rem .5rem 1.5rem;
-    }
-}
 </style>
 """, unsafe_allow_html=True)
 
 
-def render_card(name, label, location, code, symbol, time_text=None):
-
-    if time_text is None:
-        time_text = datetime.now().strftime(
-            "%Y년 %m월 %d일 %H:%M"
-        )
+def show_demo_card(
+    name,
+    category,
+    location,
+    sample_number,
+    symbol,
+    card_title
+):
+    current_time = datetime.now().strftime(
+        "%Y년 %m월 %d일 %H:%M"
+    )
 
     st.markdown(f"""
     <div class="card">
 
         <div class="watermark">
-            DEMO · NOT VALID
+            SAMPLE · NOT VALID
         </div>
 
-        <div class="card-inner">
+        <div class="card-content">
 
-            <div class="card-type">
-                DIGITAL PROFILE CARD
+            <div class="card-kind">
+                {card_title}
             </div>
 
-            <div class="photo">
+            <div class="photo-placeholder">
                 {symbol}
             </div>
 
-            <h1 class="name">
+            <div class="person-name">
                 {name}
-            </h1>
+            </div>
 
             <div class="info">
                 <div>
-                    {label} ·
-                    <span class="muted">{code}</span>
+                    {category} ·
+                    <span class="muted">
+                        {sample_number}
+                    </span>
                 </div>
 
                 <div>{location}</div>
 
                 <div class="muted">
-                    프로필 정보는 예시입니다.
+                    예시 데이터로 구성된 프로필입니다.
                 </div>
             </div>
 
-            <div class="rule"></div>
+            <div class="separator"></div>
 
-            <div class="meta">
-                <span>카드 상태</span>
-                <span class="status">미리보기</span>
+            <div class="status-line">
+                <span>화면 상태</span>
+                <span class="status-value">
+                    미리보기
+                </span>
             </div>
 
-            <div class="bar">
-                <div></div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
             </div>
 
-            <div class="remaining">
-                표시 예시 <b>26초</b>
+            <div class="timer-text">
+                디자인 표시 예시 <b>26초</b>
             </div>
 
             <div class="timestamp">
-                {time_text}
+                {current_time}
             </div>
 
         </div>
 
-        <div class="fake-button">
-            상세정보 보기
+        <div class="card-footer">
+            카드 상세정보
         </div>
 
     </div>
     """, unsafe_allow_html=True)
 
-    with st.expander("상세정보 보기"):
+    with st.expander("상세 설명 보기"):
         st.write(
-            "가상의 샘플 데이터로 구성된 카드 디자인입니다."
+            f"{name}이라는 가상 인물을 사용한 UI 디자인 예시입니다."
         )
         st.caption(
             "실제 신원 확인이나 공식 인증에 사용할 수 없습니다."
         )
 
 
-# 상단 헤더
 st.markdown("""
-<div class="top">
+<div class="top-panel">
 
     <div class="progress">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
     </div>
 
-    <div class="header">
+    <div class="profile-header">
 
         <div class="avatar">✦</div>
 
-        <div class="headcopy">
+        <div class="header-text">
             <strong>모바일 프로필</strong>
             <small>디지털 카드 미리보기</small>
         </div>
 
-        <div class="demo-pill">
+        <div class="demo-label">
             DEMO
         </div>
 
@@ -353,41 +347,39 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# 탭 구성
-tab1, tab2 = st.tabs([
-    "주민등록증 스타일 (데모)",
-    "운전면허증 스타일 (데모)"
+tab_a, tab_b = st.tabs([
+    "프로필 카드 A",
+    "프로필 카드 B"
 ])
 
 
-# 첫 번째 카드
-with tab1:
+with tab_a:
 
-    render_card(
-        "유도건",
-        "샘플 프로필",
-        "경기도 남양주시",
-        "DEMO-0000",
-        "☺"
+    show_demo_card(
+        name="유도건",
+        category="샘플 프로필",
+        location="경기도 남양주시",
+        sample_number="DEMO-0000",
+        symbol="☺",
+        card_title="DIGITAL PROFILE CARD"
     )
 
 
-# 두 번째 카드
-with tab2:
+with tab_b:
 
-    render_card(
-        "홍길동",
-        "가상 회원",
-        "경기도 오산시",
-        "SAMPLE-000",
-        "♙"
+    show_demo_card(
+        name="홍길동",
+        category="가상 회원",
+        location="가상 지역",
+        sample_number="SAMPLE-000",
+        symbol="♙",
+        card_title="DIGITAL MEMBER CARD"
     )
 
 
-# 하단 안내
 st.markdown("""
 <div class="notice">
-    이 페이지는 가상 정보로 만든 UI 디자인 데모입니다.<br>
-    실제 주민등록증·운전면허증 또는 신원 확인 수단이 아닙니다.
+    이 페이지는 가상 정보로 만든 디자인 데모입니다.<br>
+    실제 주민등록증·운전면허증 또는 공식 인증 수단이 아닙니다.
 </div>
 """, unsafe_allow_html=True)
