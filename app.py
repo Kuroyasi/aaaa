@@ -5,7 +5,8 @@ from datetime import datetime
 st.set_page_config(
     page_title="모바일 프로필 카드 데모",
     page_icon="📇",
-    layout="centered"
+    layout="centered",
+    initial_sidebar_state="collapsed"
 )
 
 st.markdown("""
@@ -20,19 +21,21 @@ html, body, [class*="css"] {
     background: #edf0f4;
 }
 
-[data-testid="stHeader"] {
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
     background: transparent;
 }
 
 .block-container {
     max-width: 520px;
-    padding: 1rem;
+    padding: 1.2rem 1rem 2rem;
 }
 
 .top-panel {
-    background: linear-gradient(135deg,#e5e8ec,#f7f8fa);
-    border-radius: 22px 22px 0 0;
-    padding: 16px 22px 20px;
+    background: linear-gradient(135deg, #e5e8ec, #f7f8fa);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
 }
 
 .progress {
@@ -57,13 +60,14 @@ html, body, [class*="css"] {
 .avatar {
     width: 44px;
     height: 44px;
+    min-width: 44px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-size: 20px;
-    background: linear-gradient(135deg,#aab6c3,#536477);
+    background: linear-gradient(135deg, #aab6c3, #536477);
 }
 
 .header-text {
@@ -93,10 +97,10 @@ html, body, [class*="css"] {
 .card {
     background: white;
     border-radius: 22px;
-    margin: 20px 4px 0;
+    margin: 10px 2px 0;
     overflow: hidden;
     position: relative;
-    box-shadow: 0 8px 22px rgba(20,30,45,.10);
+    box-shadow: 0 8px 22px rgba(20, 30, 45, .10);
 }
 
 .card-content {
@@ -111,11 +115,13 @@ html, body, [class*="css"] {
     align-items: center;
     justify-content: center;
     transform: rotate(-25deg);
-    color: rgba(220,55,65,.15);
-    font-size: clamp(27px,7vw,42px);
+    color: rgba(220, 55, 65, .14);
+    font-size: clamp(27px, 7vw, 42px);
     font-weight: 800;
     letter-spacing: 2px;
     pointer-events: none;
+    z-index: 2;
+    white-space: nowrap;
 }
 
 .card-kind {
@@ -131,7 +137,7 @@ html, body, [class*="css"] {
     height: 140px;
     border-radius: 9px;
     margin: 0 auto 23px;
-    background: linear-gradient(145deg,#d3e3f0,#8eafca);
+    background: linear-gradient(145deg, #d3e3f0, #8eafca);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -186,7 +192,7 @@ html, body, [class*="css"] {
     width: 82%;
     height: 100%;
     border-radius: 20px;
-    background: linear-gradient(90deg,#70b5eb,#7654ec);
+    background: linear-gradient(90deg, #70b5eb, #7654ec);
 }
 
 .timer-text {
@@ -230,10 +236,44 @@ div[data-testid="stExpander"] {
     background: white;
     border-radius: 12px;
 }
+
+@media (max-width: 480px) {
+    .block-container {
+        padding-left: .7rem;
+        padding-right: .7rem;
+    }
+
+    .card-content {
+        padding: 23px 20px 20px;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
 
+# 상단 영역
+st.markdown("""
+<div class="top-panel">
+    <div class="progress">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="profile-header">
+        <div class="avatar">✦</div>
+
+        <div class="header-text">
+            <strong>모바일 프로필</strong>
+            <small>디지털 카드 미리보기</small>
+        </div>
+
+        <div class="demo-label">DEMO</div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+
+# 카드 출력 함수
 def show_demo_card(
     name,
     category,
@@ -248,13 +288,11 @@ def show_demo_card(
 
     st.markdown(f"""
     <div class="card">
-
         <div class="watermark">
             SAMPLE · NOT VALID
         </div>
 
         <div class="card-content">
-
             <div class="card-kind">
                 {card_title}
             </div>
@@ -302,13 +340,11 @@ def show_demo_card(
             <div class="timestamp">
                 {current_time}
             </div>
-
         </div>
 
         <div class="card-footer">
             카드 상세정보
         </div>
-
     </div>
     """, unsafe_allow_html=True)
 
@@ -321,40 +357,13 @@ def show_demo_card(
         )
 
 
-st.markdown("""
-<div class="top-panel">
-
-    <div class="progress">
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-    </div>
-
-    <div class="profile-header">
-
-        <div class="avatar">✦</div>
-
-        <div class="header-text">
-            <strong>모바일 프로필</strong>
-            <small>디지털 카드 미리보기</small>
-        </div>
-
-        <div class="demo-label">
-            DEMO
-        </div>
-
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-
+# 카드 탭
 tab_a, tab_b = st.tabs([
     "프로필 카드 A",
     "프로필 카드 B"
 ])
 
-
 with tab_a:
-
     show_demo_card(
         name="유도건",
         category="샘플 프로필",
@@ -364,9 +373,7 @@ with tab_a:
         card_title="DIGITAL PROFILE CARD"
     )
 
-
 with tab_b:
-
     show_demo_card(
         name="홍길동",
         category="가상 회원",
@@ -377,6 +384,7 @@ with tab_b:
     )
 
 
+# 하단 안내
 st.markdown("""
 <div class="notice">
     이 페이지는 가상 정보로 만든 디자인 데모입니다.<br>
