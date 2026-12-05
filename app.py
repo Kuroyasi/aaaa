@@ -257,8 +257,7 @@ tab1, tab2 = st.tabs([
     "운전면허증"
 ])
 
-
-def render_card(name, label, location, code, symbol):
+def render_card(name, label, location, code, symbol, time_text):
 
     st.markdown(f"""
     <div class="card">
